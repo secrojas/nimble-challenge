@@ -1,16 +1,43 @@
-# React + Vite
+# Nimble Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mini React app that fetches open job positions and lets a candidate submit their GitHub repository URL as an application.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + Vite
+- Tailwind CSS v4
+- Native `fetch` (no extra libraries)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env   # fill in your values
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Environment variables
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Variable | Description |
+|---|---|
+| `VITE_API_BASE_URL` | Base URL of the challenge API |
+| `VITE_CANDIDATE_EMAIL` | Email used to fetch candidate data |
+
+## Project structure
+
+```
+src/
+├── services/
+│   └── api.js          # API calls (getCandidate, getJobs, applyToJob)
+├── components/
+│   ├── JobList.jsx     # Renders the list of positions
+│   └── JobItem.jsx     # Individual position with input and submit
+└── App.jsx             # Data fetching and global state
+```
+
+## How it works
+
+1. On load, fetches candidate data and job listings in parallel
+2. Displays the candidate name and list of open positions
+3. Each position has a GitHub repo URL input and an Apply button
+4. On submit, posts the application to the API and shows feedback
